@@ -27,14 +27,14 @@ jobs:
   frontend:
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
     - uses: dtolnay/rust-toolchain@stable
       with:
         targets: wasm32-unknown-unknown
     - uses: Swatinem/rust-cache@v2
     - uses: udoprog/actions@trug
     - run: trug build --release
-    - uses: actions/upload-artifact@v4
+    - uses: actions/upload-artifact@v7
       with:
         name: dist-frontend
         path: dist
@@ -49,8 +49,8 @@ jobs:
     container:
       image: fedora:${{matrix.fedora}}
     steps:
-    - uses: actions/checkout@v4
-    - uses: actions/download-artifact@v7
+    - uses: actions/checkout@v7
+    - uses: actions/download-artifact@v8
       with: {name: dist-frontend, path: dist}
     - uses: dtolnay/rust-toolchain@stable
     - uses: Swatinem/rust-cache@v2
@@ -62,7 +62,7 @@ jobs:
       env:
         MUMBLER_VERSION: ${{steps.release.outputs.version}}
     - run: kick rpm --append fc${{matrix.fedora}} --output packages
-    - uses: actions/upload-artifact@v4
+    - uses: actions/upload-artifact@v7
       with:
         name: packages-fedora-${{matrix.fedora}}
         path: packages
@@ -74,8 +74,8 @@ jobs:
     - uses: udoprog/actions@kick
     - run: kick define --github-action --msi-version-to msi_version
       id: release
-    - uses: actions/checkout@v4
-    - uses: actions/download-artifact@v7
+    - uses: actions/checkout@v7
+    - uses: actions/download-artifact@v8
       with: {name: dist-frontend, path: dist}
     - uses: dtolnay/rust-toolchain@stable
     - uses: Swatinem/rust-cache@v2
@@ -83,7 +83,7 @@ jobs:
       env:
         MUMBLER_VERSION: ${{steps.release.outputs.version}}
     - run: kick zip --output packages
-    - uses: actions/upload-artifact@v4
+    - uses: actions/upload-artifact@v7
       with:
         name: packages-windows
         path: packages
@@ -95,8 +95,8 @@ jobs:
     - uses: udoprog/actions@kick
     - run: kick define --github-action --msi-version-to msi_version
       id: release
-    - uses: actions/checkout@v4
-    - uses: actions/download-artifact@v7
+    - uses: actions/checkout@v7
+    - uses: actions/download-artifact@v8
       with: {name: dist-frontend, path: dist}
     - uses: dtolnay/rust-toolchain@stable
     - uses: Swatinem/rust-cache@v2
@@ -104,7 +104,7 @@ jobs:
       env:
         MUMBLER_VERSION: ${{steps.release.outputs.version}}
     - run: kick zip --output packages
-    - uses: actions/upload-artifact@v4
+    - uses: actions/upload-artifact@v7
       with:
         name: packages-macos
         path: packages
@@ -114,8 +114,8 @@ jobs:
     needs: [fedora, windows, macos]
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v4
-    - uses: actions/download-artifact@v7
+    - uses: actions/checkout@v7
+    - uses: actions/download-artifact@v8
       with: {pattern: "packages-*", merge-multiple: true, path: packages}
     - uses: udoprog/actions@kick
     - run: kick gh release --github-action --upload "packages/*"

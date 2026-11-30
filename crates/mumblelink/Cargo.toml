@@ -7,7 +7,6 @@ rust-version = "1.93.0"
 description = "A mumble link implementation for Rust"
 documentation = "https://docs.rs/mumbler"
 readme = "README.md"
-homepage = "https://github.com/udoprog/mumbler"
 repository = "https://github.com/udoprog/mumbler"
 license = "MIT OR Apache-2.0"
 keywords = ["audio", "link", "mumble", "positional", "voice"]
