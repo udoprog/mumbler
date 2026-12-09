@@ -4,10 +4,9 @@ target = "crates/web/index.html"
 dist = "dist"
 
 [[proxy]]
-rewrite = "/api"
+path = "/api"
 backend = "http://127.0.0.1:44614/api"
 
 [[proxy]]
-rewrite = "/ws"
+path = "/ws"
 backend = "ws://127.0.0.1:44614/ws"
-ws = true
