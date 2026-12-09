@@ -2259,9 +2259,9 @@ dependencies = [
 
 [[package]]
 name = "musli-web"
-version = "0.6.0"
+version = "0.7.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f64895a828e159ae193686835f80632cfccdcc9c9b202743c755ae35cde60b57"
+checksum = "6a11e7428da8cf80822e68bd23c59704f97e69e91ce5cfcb273cb49038c2cf39"
 dependencies = [
  "axum",
  "axum-core",
@@ -2283,9 +2283,9 @@ dependencies = [
 
 [[package]]
 name = "musli-web-macros"
-version = "0.6.0"
+version = "0.7.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "5944cdee0c526a6fc18ca2e28d13ae110089f2f957c6ce0284cde8f357abeff3"
+checksum = "caceb40d37987b68ebd6702827a771ef62a0aa9de4b9bc5c6585a6e5ab7bed14"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -3999,9 +3999,9 @@ dependencies = [
 
 [[package]]
 name = "watchword"
-version = "0.8.0"
+version = "0.10.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b7a9c873975a192358e95025a220315a110b659198af9b8b6d5543e3d878f977"
+checksum = "1b826b118dfbbac2c87f69188f4bc246f03027849d1694b09f0b345acb300601"
 dependencies = [
  "axum",
  "base64 0.23.1",
@@ -4023,9 +4023,9 @@ dependencies = [
 
 [[package]]
 name = "watchword-core"
-version = "0.7.0"
+version = "0.10.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "322f4e09afbe3e05fdf42a2340de25334b3154fd870d5d53f9e5e70e88c4c8ac"
+checksum = "910c0a3711d1f40c41839106fd56ffc5e2c202ffa75315ee88e3fd7234c5b742"
 dependencies = [
  "axum",
  "jiff",
@@ -4039,9 +4039,9 @@ dependencies = [
 
 [[package]]
 name = "watchword-yew023"
-version = "0.7.0"
+version = "0.10.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9ee516905e0ed7c6204c9acbded4d3c509f73a3cbd72a7e66886af53ab267405"
+checksum = "ed0ee36db64f43217928b2394762eae4d46e6a4088c9bbe83f1f23e04a36c433"
 dependencies = [
  "gloo-net 0.8.0",
  "jiff",
