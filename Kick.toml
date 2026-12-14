@@ -1,2 +1,4 @@
+kick = "1.0"
+
 [package]
 binaries = { exclude = ["mumbler-client", "mumbler-server", "web"] }
